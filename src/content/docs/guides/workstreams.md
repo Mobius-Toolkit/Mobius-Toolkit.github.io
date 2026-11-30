@@ -106,11 +106,20 @@ A Project is an independent piece of work of a Workstream. It has its own goal. 
 The Brief holds only the context that is true for all Projects. A new piece of work needs a new Project and no change of the Brief.
 
 - Ask the Lead for a new piece of work. The Lead creates the Project at once.
-- A task issue can be in a Project, or directly below the Workstream issue. The Lead moves a task issue between Projects when you ask.
+- When the open task issues of a Workstream form two or more pieces of work, each with its own goal, the Lead creates a Project for each piece. It does not ask you. It moves each task issue into its Project. It tells you which Projects it created and which tasks each Project holds.
+- When the Lead plans a new set of task issues, it creates the Project first. Then it creates the issues below the Project.
+- A task issue can be in a Project, or directly below the Workstream issue. The Lead also moves a task issue between Projects, or out of a Project, when you ask.
 - When each item of the Done list is on the main branch, the Lead closes the Project with a report. The Lead cannot close a Project that has an open task issue or a recurring task.
 - An evergreen Project has no end. The Lead creates it only when you ask for it. The Lead never closes it.
 
 Autopilot does not start a Project. It starts the task issues below the Project.
+
+Work that is not related to the goal of the Brief is not a Project. The Lead does one of these actions:
+
+- When the goal of another open Workstream covers the work, the Lead sends the work to the Lead of that Workstream. If a task issue for the work exists, the Lead moves it to that Workstream.
+- When no open Workstream covers the work, the Lead proposes a new Workstream.
+
+You approve each of these actions.
 
 ### Evergreen Workstreams
 
@@ -144,6 +153,13 @@ The Implementer sees only the Brief, the task issue and the instructions of the 
 When a task needs another issue first, the Lead sets that issue as a blocker. A blocker is a GitHub issue dependency. It can be in another repository or in another Workstream.
 
 A task with an open blocker does not start. In the tab **Tasks**, the button reads "Start #N when unblocked". Mobius starts the task after the blocker closes. If the blockers form a cycle, the Lead gets an event and removes the wrong blocker.
+
+A task can get a blocker after its dispatch. Mobius then ends the task and frees its Autopilot slot when both of these conditions are true:
+
+- The task has no branch and no pull request.
+- Its issue has an open blocker.
+
+The issue keeps its start. Mobius dispatches the task again after the last blocker closes.
 
 ### Labels
 
@@ -216,6 +232,8 @@ The Reviewer posts one GitHub review with one comment for each finding. Each fin
 
 The Reviewer also reports the deployment needs of the diff. See the section "The Inbox and the todos".
 
+A fix round for open review items can end with the same head commit and the same issue body as the last review round. Mobius then starts no new review. It stops the task and gives it to you. See the section "Stop of a task". A conflict round does not have this stop.
+
 You can also comment on the pull request on GitHub. Mobius reads the comments of trusted users and of trusted bots. It adds the reaction "eyes" when it gets a comment. It adds the reaction "rocket" when an agent starts to work on it.
 
 ### 5. The fix rounds
@@ -276,6 +294,9 @@ Mobius stops a task and gives it to you when it cannot continue. Some causes are
 - A Worker failed again after its last restart. The key `max_worker_restarts` sets the number of restarts.
 - The check failed `max_check_attempts` times in one round.
 - The CI of the pull request failed and stopped the task.
+- A fix round for open review items gave no new head commit and no new issue body. The notice has links to the review threads that are unresolved or that the round replied to. To continue, push a new commit or change the issue body, then click **Resume**.
+
+A loss of the network is not a failure of a Worker. When a Worker fails because the network is lost and GitHub does not answer, Mobius counts no restart. It waits until the network works again, and then it continues. A new agent session waits for the network before it starts. While the network is lost, the web client shows the banner `No network since <time>. Mobius waits for the network.`
 
 Mobius sets the label `mobius:needs-human`. The Inbox shows an item with the buttons **Resume** and **Open GitHub**. The Lead gets an event. It reads the reason and the failed checks, then it does one of two things:
 
@@ -349,10 +370,19 @@ A recurring task is work that the Lead does at a set time. Ask the Lead in the c
 
 A recurring task can belong to a Project. Then the Lead creates the issues of each run below that Project.
 
+Each recurring task has its own directory `recurring/<id>` in the data directory. The directory stays from run to run. The event of each run names the directory. Each agent of a run follows these rules:
+
+1. Read `NOTES.md` in the directory, and use the scripts that exist.
+2. When a step repeats from run to run, write a script for it in the directory.
+3. Fix a script that failed, and keep `NOTES.md` true: what each script does, how to run it, and what the last run found.
+4. Put no secret into the directory.
+
+When the Lead creates a task issue for a run, it writes the directory and the rules into the issue body. An Operator of a run also gets the directory and the rules.
+
 Open the tab **Recurring** to see the tasks. Each task shows its text and its schedule. Open a task to see the history of its runs. The buttons are:
 
 - **Pause** and **Resume**
 - **Run now**, to start a run at once
-- **Delete**, which also deletes the history
+- **Delete**, which also deletes the history and the directory
 
 To change the time or the text, ask the Lead. You approve each change.
