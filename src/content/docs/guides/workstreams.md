@@ -108,7 +108,7 @@ The Brief holds only the context that is true for all Projects. A new piece of w
 - Ask the Lead for a new piece of work. The Lead creates the Project at once.
 - When the open task issues of a Workstream form two or more pieces of work, each with its own goal, the Lead creates a Project for each piece. It does not ask you. It moves each task issue into its Project. It tells you which Projects it created and which tasks each Project holds.
 - When the Lead plans a new set of task issues, it creates the Project first. Then it creates the issues below the Project.
-- A task issue can be in a Project, or directly below the Workstream issue. The Lead moves a task issue between Projects when you ask.
+- A task issue can be in a Project, or directly below the Workstream issue. The Lead also moves a task issue between Projects, or out of a Project, when you ask.
 - When each item of the Done list is on the main branch, the Lead closes the Project with a report. The Lead cannot close a Project that has an open task issue or a recurring task.
 - An evergreen Project has no end. The Lead creates it only when you ask for it. The Lead never closes it.
 
