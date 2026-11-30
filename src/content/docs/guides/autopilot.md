@@ -55,10 +55,19 @@ A task issue that waits for your answer to a question, and that you already answ
 
 Mobius counts the tasks that are dispatched, queued or working, in all Workstreams. When the count is equal to the limit, Mobius starts no new task. A task in checks or in review does not count.
 
-The limit is the value `roles.implementer.max` in `config.toml`. The default is 2. To change it, use one of these ways:
+The limit is the sum of the **Max** of each Implementer binding that has no hold. A binding has a hold in these cases:
+
+- Its Harness has a pause.
+- Its access check did not pass.
+
+The page **Agents** shows the same limit in the Implementer group. When each binding has a hold, the limit is 0, and Autopilot starts no task. After a hold ends, the limit grows again.
+
+With one binding, the limit is its **Max**, as long as it has no hold. The value is `roles.implementer.max` in `config.toml`. The default is 2. To change it, use one of these ways:
 
 - Change `max` in the section `[roles.implementer]` of `config.toml`, and restart Mobius.
 - Open the page **Roles**, open the Implementer, and change the field **Max**. The value must be 1 or more.
+
+For more than one binding, see [Roles and Harness settings](/guides/roles/).
 
 ### What stops the start
 
@@ -67,8 +76,11 @@ Mobius also starts no new task in these cases:
 - An upgrade waits for the agents to end.
 - The CI of the repository has a hard break. Mobius then starts only the task that repairs the break.
 - A global switch is off. See the section "The global switches".
+- Each Implementer binding has a hold, so the limit is 0.
 
 A task that Mobius did not start stays ready. Mobius starts it after the cause ends.
+
+While the network is lost and GitHub does not answer, a new agent session waits for the network. A running session does not stop. The web client shows the banner "No network since `<time>`. Mobius waits for the network." The session starts after GitHub answers again.
 
 ## The merge
 

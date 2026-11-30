@@ -83,7 +83,21 @@ When the limit of agents of a Role is full, a new agent of that Role waits. The 
 
 A binding is a Harness, a model, an effort and a limit of agents. The Implementer can have more than one binding. To add a binding, click **Add binding** in the sheet of the Implementer. To remove one, click **Remove**.
 
-The limit of the Implementer is the sum of the limits of its bindings. For a new Implementer, Mobius takes a binding that has a free place and no pause. It takes the binding that has the fewest running agents. When a binding has a pause, Mobius uses another binding. A Harness has a pause when it reaches its usage limit.
+The limit of the Implementer is the sum of the **Max** of each binding that has no hold. A binding has a hold in these cases:
+
+- Its Harness has a pause.
+- Its access check did not pass.
+
+When each binding has a hold, the limit is 0, and Autopilot starts no task. After a hold ends, the limit grows again. The Implementer group of the page **Agents** shows the same limit. With one binding, the limit is its **Max**, as long as it has no hold.
+
+For a new Implementer, Mobius takes a binding that has a free place and no hold. It takes the binding that has the fewest running agents. When a binding has a hold, Mobius uses another binding.
+
+A Harness has a pause in these cases:
+
+- It reaches its usage limit.
+- It is Claude Code, and it cannot use the Claude subscription.
+
+The pause banner of the second case shows "Claude Code cannot use the Claude subscription. Pay or renew at https://claude.ai/settings/billing." This pause lasts 30 minutes. The button **Resume now** on the banner ends the pause.
 
 ## The setting of a Workstream and of a task
 
