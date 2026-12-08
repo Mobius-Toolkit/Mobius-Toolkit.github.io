@@ -9,7 +9,7 @@ This guide takes you from a clean host to the first merged pull request. The ful
 
 ## Requirements
 
-Mobius runs on an Apple silicon Mac or on a Linux x86_64 server. Mobius is one program, and the web client is in the program.
+Mobius runs on an Apple silicon Mac or on a Linux x86_64 server. Mobius has two programs in one release archive: the Go program `mobius` and the Bun program `mobius-bun`. The web client is in the release.
 
 Install these programs first:
 
@@ -32,7 +32,7 @@ Mobius does not start when a Harness of your config, `gh` or `tar` is not on `PA
 
 ## Install
 
-1. Download the release archive for your host. The archive has one file: the program `mobius`.
+1. Download the release archive for your host. The archive has two files: the program `mobius` and the program `mobius-bun`. Mobius starts `mobius-bun` and keeps it running. Both files must stay in the same directory.
 
    On an Apple silicon Mac:
 
@@ -64,7 +64,7 @@ Mobius does not start when a Harness of your config, `gh` or `tar` is not on `PA
 
 Use `curl`, not a browser. macOS blocks an unsigned program that a browser downloads. `curl` does not mark the file.
 
-Your OS user must have write access to `~/.mobius/app`, because an upgrade replaces the program in that directory.
+An upgrade replaces both programs in their directory. Thus your OS user must have write access to that directory.
 
 ### Write the config file
 
@@ -214,7 +214,7 @@ To stop the wait, click **Cancel upgrade**. Mobius then keeps the current versio
 To upgrade by hand:
 
 1. Stop Mobius.
-2. Run the `rm` and `curl` lines of the section "Install" again.
-3. Start Mobius.
+2. Run the `rm` and `curl` lines of the section "Install" again. They extract both files.
+3. Start Mobius. Mobius updates its database when it starts.
 
 To make a backup, stop Mobius and copy `~/.mobius`. While Mobius runs, you can use `sqlite3 ~/.mobius/mobius.db ".backup <backup file>"`.
