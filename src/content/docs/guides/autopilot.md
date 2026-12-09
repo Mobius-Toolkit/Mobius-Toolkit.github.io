@@ -55,6 +55,8 @@ A task issue that waits for your answer to a question, and that you already answ
 
 Mobius counts the tasks that are dispatched, queued or working, in all Workstreams. When the count is equal to the limit, Mobius starts no new task. A task in checks or in review does not count.
 
+A queued task does not count when its Implementer session waits for a binding with a hold, which is a pause of its Harness or a failed access check. Thus a paused Harness does not stop Autopilot in each Workstream. A queued task that waits for an upgrade or for the Start switch still counts.
+
 The limit is the sum of the **Max** of each Implementer binding that has no hold. A binding has a hold in these cases:
 
 - Its Harness has a pause.

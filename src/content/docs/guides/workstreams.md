@@ -110,6 +110,9 @@ The Brief holds only the context that is true for all Projects. A new piece of w
 - When the Lead plans a new set of task issues, it creates the Project first. Then it creates the issues below the Project.
 - A task issue can be in a Project, or directly below the Workstream issue. The Lead also moves a task issue between Projects, or out of a Project, when you ask.
 - When each item of the Done list is on the main branch, the Lead closes the Project with a report. The Lead cannot close a Project that has an open task issue or a recurring task.
+- When the last open sub-issue of a Project closes, Mobius tells the Lead. The Lead compares the Done list of the Project with the main branch. The Lead also looks for planned work that has no issue yet.
+- When each item is on the main branch and no work is left, the Lead closes the Project with a report. Else the Lead keeps the Project open. The Lead creates the task issues for the missing work below the Project.
+- Mobius does not tell the Lead in these cases: the Project is evergreen, the Project has a recurring task, the Project has no sub-issue, or the Workstream of the Project is closed.
 - An evergreen Project has no end. The Lead creates it only when you ask for it. The Lead never closes it.
 
 Autopilot does not start a Project. It starts the task issues below the Project.
