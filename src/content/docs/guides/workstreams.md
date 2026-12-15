@@ -83,6 +83,19 @@ When the Lead needs a decision, it asks a question. Mobius posts the question as
 
 You can answer in the Inbox, in the chat or on GitHub. The answer goes back to the Lead as an event. The Lead then updates the task issue and continues.
 
+#### Questions with options
+
+For a choice between alternatives, the Lead gives the context in the text and adds one or more questions. Each question has two or more options. An option has a title. It can also have details. A question allows one option ("Select one.") or more options ("Select one or more.").
+
+To answer, click **Answer** on the Inbox item. The answer panel shows the options of each question:
+
+- Click an option to select it. Click it again to clear it.
+- Each question has a last option, **Other**, with a text field. When you select **Other**, the field gets the focus.
+- In a choice of one option, **Other** and each other option clear each other.
+- **Other** with an empty text is no selection.
+
+The answer text has one block for each question that has a selected option. A block has the text of the question. It has a line `- <option>` for each selected option. The line `- Other: <text>` is the last line of the block. A note that you write in the panel follows the blocks.
+
 ### Actions that wait for your approval
 
 These actions do not run at once. Mobius shows the exact arguments to you in the Inbox. The action runs after you click **Approve**:
@@ -98,6 +111,33 @@ Other actions of the Lead run at once. Examples are the creation of a task issue
 The Lead does not merge pull requests. It does not run tests or builds. It reads the results of the CI and of the local check.
 
 When facts show that the Brief is wrong, the Lead proposes a new Brief. After you approve it, the Lead compares each open task issue with the new Brief.
+
+### Images and attachments
+
+You can give an image to a task, for example a mockup. Put the image in your chat message, and ask the Lead to give it to the task.
+
+1. The Lead gives the image to `create_issue` or to `edit_issue_body`. Mobius gives each image of a chat message a name, for example `chat-image 4711/0`.
+2. Mobius copies the image. It adds a line for the image to the section `## Images` at the end of the issue body.
+3. The Implementer and the Reviewer of the task get the image.
+
+The agents also get the files that a person attached on GitHub. Each agent gets the attachments of these texts:
+
+| Agent | Texts |
+| --- | --- |
+| Implementer | The issue, the Brief, the Project, the comments and the review threads of the pull request |
+| Reviewer | The issue, the Brief, the Project and the review threads |
+| Lead | The Brief, the comment events and the result of `read_issue` |
+| Researcher and Operator | The Brief and the text of the Lead |
+
+Mobius downloads each file one time to the directory `issue-assets/<owner>/<repo>/` in the data directory. The text of the agent shows `[attachment N: <path>]` in place of the link. The agent can open the file at the path.
+
+An image also goes to the agent as an image. These limits apply:
+
+- The image is a PNG, a JPEG, a GIF or a WebP file.
+- The image is 5 MB or smaller.
+- A prompt has at most 10 images.
+
+The result of `read_issue` has no image. The Lead opens the file at the path. Mobius does not download a file that is larger than 100 MB.
 
 ## Projects
 
@@ -235,7 +275,9 @@ The Reviewer posts one GitHub review with one comment for each finding. Each fin
 
 The Reviewer also reports the deployment needs of the diff. See the section "The Inbox and the todos".
 
-A fix round for open review items can end with the same head commit and the same issue body as the last review round. Mobius then starts no new review. It stops the task and gives it to you. See the section "Stop of a task". A conflict round does not have this stop.
+A fix round for open review items can end with the same head commit, the same issue body and the same report as the last review round. Mobius then starts no new review. It stops the task and gives it to you. See the section "Stop of a task". A conflict round does not have this stop.
+
+The stop has one exception. Mobius looks at the review threads of the round that are open or that the round answered. Each thread has the commit that its first comment was posted on. When at least one such thread exists and each one is from an earlier head commit, the round only answered findings that the Reviewer did not repeat. Mobius then does not stop the task. The Reviewer reviews the head again.
 
 You can also comment on the pull request on GitHub. Mobius reads the comments of trusted users and of trusted bots. It adds the reaction "eyes" when it gets a comment. It adds the reaction "rocket" when an agent starts to work on it.
 
@@ -297,7 +339,7 @@ Mobius stops a task and gives it to you when it cannot continue. Some causes are
 - A Worker failed again after its last restart. The key `max_worker_restarts` sets the number of restarts.
 - The check failed `max_check_attempts` times in one round.
 - The CI of the pull request failed and stopped the task.
-- A fix round for open review items gave no new head commit and no new issue body. The notice has links to the review threads that are unresolved or that the round replied to. To continue, push a new commit or change the issue body, then click **Resume**.
+- A fix round for open review items gave no new head commit, no new issue body and no new report. The notice has links to the review threads that are unresolved or that the round replied to. To continue, push a new commit or change the issue body, then click **Resume**. This cause does not apply when at least one such thread exists and each one is from an earlier head commit. The Reviewer then reviews the head again.
 
 A loss of the network is not a failure of a Worker. When a Worker fails because the network is lost and GitHub does not answer, Mobius counts no restart. It waits until the network works again, and then it continues. A new agent session waits for the network before it starts. While the network is lost, the web client shows the banner `No network since <time>. Mobius waits for the network.`
 
@@ -321,7 +363,7 @@ The page **Inbox** lists each item that waits for you. It shows "Nothing waits f
 
 | Item | Your action |
 | --- | --- |
-| A question of an agent | Click **Answer**, and write the answer. |
+| A question of an agent | Click **Answer**. For a question with options, select the options, or select **Other** and write the text. Else write the answer. |
 | An action that waits for approval | Click **Answer**, then **Approve** or **Reject**. |
 | A pull request that is ready for review | Click **Merge**, or click **Open PR**. |
 | A task that stopped | Click **Resume**. |
