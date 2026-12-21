@@ -166,7 +166,7 @@ You approve each of these actions.
 
 ### Evergreen Workstreams
 
-A Workstream that is not evergreen is finished when all its tasks are closed and each item of the Done list of the Brief is on the main branch. The Lead reports it as finished. If a todo is open, the Lead names it and asks you to complete or dismiss it first. Then click **Close Workstream** in the chat.
+A Workstream that is not evergreen is finished when all its tasks are closed and each item of the Done list of the Brief is on the main branch. The Lead first checks each open todo. It closes each todo that it checked, and it closes an old duplicate todo of the same step. See the section "Todos". It names to you only the todos that it cannot check, and asks you to complete or dismiss them. When no todo is open, the Lead reports the Workstream as finished. Then click **Close Workstream** in the chat.
 
 An evergreen Workstream is never finished. Its Projects close when their work is done, and the Workstream stays open. The Workstreams page marks it with **Evergreen**.
 
@@ -385,9 +385,21 @@ Each todo has one of these marks:
 
 The row of the pull request shows the button **Complete todos (N)**. It opens the list "Todos of PR #N". Each todo shows its reason and its place in the code. While a todo blocks the merge, the pull request stays a draft and the row has no **Merge** button. A Workstream with an open todo does not finish.
 
+The Lead can close a todo of its Workstream:
+
+- The Lead checks the step of the todo first.
+- It marks the todo as done, or it dismisses an optional todo. It cannot dismiss a mandatory todo.
+- It must give a note as the proof of its check.
+- The close has the same effect as your close. It can start the merge.
+- The chat shows a record with the note of the Lead.
+
+A later review of the task gets each todo of the task. Each todo has its kind, its name, its marks and its state: open, done or dismissed. When the diff still has a step with a todo, the Reviewer reports the need with the same kind and the same name. It gives a new name only for a new step.
+
 ### Actions of the Owner
 
-An action of the Owner is different from a todo. It is a step outside the code that the next round needs now. An example is an expired login of a CLI on the Mobius server. The Reviewer or the Lead marks the action. Mobius pauses the task and adds an item with the button **Done**. After you click **Done**, Mobius starts the next step.
+An action of the Owner is different from a todo. It is a step outside the code that the next round needs now. An example is an expired login of a CLI on the Mobius server. The Reviewer or the Lead marks the action. Mobius pauses the task and adds an item with the button **Done**. You can write a note when you click **Done**. The note is optional. The Lead gets the note. After you click **Done**, Mobius starts the next step.
+
+When the next step is a review or a fix round, the round gets the action and your note in the section "Action of the Owner". The Reviewer takes the note as your decision. It does not ask again for a step that the note declines. A **Done** with no note gives no section.
 
 ## Triage
 
