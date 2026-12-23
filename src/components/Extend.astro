@@ -1,0 +1,89 @@
+<section class="not-content">
+  <h2>Extend it</h2>
+  <p>You can set the Harness of each agent, connect external tools, add skills, and run work on a schedule or outside code.</p>
+  <div class="row">
+    <p>
+      <strong>Harnesses.</strong> Set the Harness, the model and the effort of each role in
+      <code>config.toml</code> or on the Roles page. You can also set them for one Workstream or
+      for one task, and give the Implementer more than one binding. Read
+      <a href="/guides/roles/">Roles and Harness settings</a>.
+    </p>
+  </div>
+  <div class="row">
+    <p>
+      <strong>MCP servers.</strong> Add <code>http</code> or <code>stdio</code> MCP servers to an
+      organization, and select the servers that a Workstream uses. An <code>http</code> server can
+      use OAuth, and Mobius refreshes its tokens. Operators of the Workstream get these servers.
+    </p>
+  </div>
+  <div class="row">
+    <p>
+      <strong>Skills.</strong> Agents call <code>propose_skill</code> to propose a new skill or a
+      change when they write a script or a command for later sessions. The Skills Workstream keeps
+      the skills in the <code>mobius-skills</code> repository of the organization (for example
+      <code>Mobius-Toolkit/mobius-skills</code>), and new sessions get them from the default branch
+      after the pull request merges. See <a href="#evergreen">Evergreen Workstreams</a>.
+    </p>
+  </div>
+  <div class="row">
+    <p>
+      <strong>Recurring tasks.</strong> A Workstream can run work on a cron schedule with five
+      fields in the local time zone of the server. Ask the Lead to add a recurring task and approve
+      it in the Inbox. At each time, the Lead gets an event and runs the work. Read
+      <a href="/guides/workstreams/#recurring-tasks">Recurring tasks</a> in the Workstreams guide.
+    </p>
+  </div>
+  <div class="row">
+    <p>
+      <strong>Operators.</strong> The Lead starts an Operator with <code>start_operator</code> to
+      do work outside code in an external system through the MCP servers of the Workstream. It
+      changes no code and no GitHub issue, keeps its memory between runs, and sends its report to
+      the Lead. Read <a href="/guides/roles/">Roles and Harness settings</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: 4rem 2rem;
+    color: var(--sl-color-text);
+  }
+  h2 {
+    margin: 0 0 2rem;
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--sl-color-white);
+  }
+  p {
+    max-width: 65ch;
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .row {
+    padding-block: 2rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .row p {
+    margin: 0;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  code {
+    font-family: 'Geist Mono Variable', monospace;
+    font-size: 0.9375em;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--sl-color-text-accent);
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 3px;
+  }
+</style>
