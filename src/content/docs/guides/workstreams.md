@@ -110,7 +110,7 @@ Other actions of the Lead run at once. Examples are the creation of a task issue
 
 The Lead does not merge pull requests. It does not run tests or builds. It reads the results of the CI and of the local check.
 
-When facts show that the Brief is wrong, the Lead proposes a new Brief. After you approve it, the Lead compares each open task issue with the new Brief.
+When facts show that the Brief is wrong, the Lead proposes a new Brief, a new title of the Workstream, or both. You approve the change in the Inbox. After you approve a new Brief, the Lead compares each open task issue with the new Brief.
 
 ### Images and attachments
 

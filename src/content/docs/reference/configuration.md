@@ -40,6 +40,8 @@ These keys are at the top of the file, before the first table header.
 | `review_quiet_period` | duration string | `"10m"` | time | The Judge starts when the reviews of a pull request have no change for this time. |
 | `stale_pr_age` | duration string | `"168h"` | time | A pull request with a conflict that is older than this time gets no conflict round. |
 | `lead_idle_timeout` | duration string | `"50m"` | time | A Lead session with no new message or event ends after this time. |
+| `lead_warm_timeout` | duration string | `"55m"` | time | A Workstream Lead session stays open this long after its save turn, and then ends with no second save turn. When a new item comes in this time, the session continues with its warm cache. |
+| `lead_warm_limit` | duration string | `"8h"` | time | While a task of the Workstream is active, the warm wait runs a short ping turn each `lead_warm_timeout` and waits again. The session ends this long after its save turn. A ping turn writes no chat message. |
 | `poll_interval` | duration string | `"30s"` | time | The time between two polls of GitHub. |
 | `housekeeper_interval` | duration string | `"1h"` | time | The time between two runs of the Housekeeper. |
 
